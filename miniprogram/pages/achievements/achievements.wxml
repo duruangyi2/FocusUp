@@ -1,0 +1,45 @@
+<!-- miniprogram/pages/achievements/achievements.wxml -->
+<view class="container">
+  <!-- 标题和返回按钮 -->
+  <view class="header">
+    <navigator url="/pages/statistics/statistics" open-type="navigateBack" class="back-btn">
+      ←
+    </navigator>
+    <text class="title">我的成就</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 成就统计 -->
+  <view class="achievement-stats">
+    <view class="stat-item">
+      <text class="stat-value">{{unlockedCount}}/{{totalCount}}</text>
+      <text class="stat-label">已解锁</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{progress}}%</text>
+      <text class="stat-label">完成度</text>
+    </view>
+  </view>
+
+  <!-- 成就列表 -->
+  <scroll-view class="achievement-list" scroll-y>
+    <view wx:for="{{achievements}}" wx:key="_id" class="achievement-item {{item.unlocked ? 'unlocked' : 'locked'}}">
+      <view class="achievement-icon">
+        <text class="icon">{{item.unlocked ? '🏆' : '🔒'}}</text>
+      </view>
+      <view class="achievement-info">
+        <view class="achievement-name">{{item.name}}</view>
+        <view class="achievement-description">{{item.description}}</view>
+        <view class="achievement-meta">
+          <text wx:if="{{item.unlockTime}}">解锁于: {{formatTime(item.unlockTime)}}</text>
+          <text wx:else>尚未解锁</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

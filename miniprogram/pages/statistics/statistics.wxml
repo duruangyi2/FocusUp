@@ -1,0 +1,90 @@
+<!-- pages/statistics/statistics.wxml -->
+<view class="container">
+  <!-- 标题和返回按钮 -->
+  <view class="header">
+    <navigator url="/pages/pomodoro/pomodoro" open-type="navigateBack" class="back-btn">
+      ←
+    </navigator>
+    <text class="title">数据统计</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 时间维度切换 -->
+  <view class="time-dimension">
+    <view 
+      class="dimension-item {{currentDimension === 'day' ? 'active' : ''}}" 
+      bindtap="changeDimension" 
+      data-dimension="day"
+    >
+      日视图
+    </view>
+    <view 
+      class="dimension-item {{currentDimension === 'week' ? 'active' : ''}}" 
+      bindtap="changeDimension" 
+      data-dimension="week"
+    >
+      周视图
+    </view>
+    <view 
+      class="dimension-item {{currentDimension === 'month' ? 'active' : ''}}" 
+      bindtap="changeDimension" 
+      data-dimension="month"
+    >
+      月视图
+    </view>
+  </view>
+
+  <!-- 趋势图 -->
+  <view class="chart-container">
+    <view class="chart-title">专注趋势图</view>
+    <ec-canvas 
+      id="trend-chart" 
+      canvas-id="trend-chart" 
+      ec="{{ecTrend}}"
+      force-use-old-canvas="true"
+    ></ec-canvas>
+  </view>
+
+  <!-- 分布图 -->
+  <view class="chart-container">
+    <view class="chart-title">任务分布图</view>
+    <ec-canvas 
+      id="distribution-chart" 
+      canvas-id="distribution-chart" 
+      ec="{{ecDistribution}}"
+      force-use-old-canvas="true"
+    ></ec-canvas>
+  </view>
+
+  <!-- 热力图 -->
+  <view class="chart-container">
+    <view class="chart-title">专注热力图</view>
+    <ec-canvas 
+      id="heatmap-chart" 
+      canvas-id="heatmap-chart" 
+      ec="{{ecHeatmap}}"
+      force-use-old-canvas="true"
+    ></ec-canvas>
+  </view>
+
+  <!-- 统计数据概览 -->
+  <view class="stats-overview">
+    <view class="stat-item">
+      <text class="stat-value">{{totalFocusTime || 0}}</text>
+      <text class="stat-label">总专注时长(分钟)</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{totalSessions || 0}}</text>
+      <text class="stat-label">总专注次数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{avgFocusTime || 0}}</text>
+      <text class="stat-label">平均专注时长</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

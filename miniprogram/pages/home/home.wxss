@@ -1,0 +1,84 @@
+/* pages/home/home.wxss */
+.container {
+  padding: 40rpx;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.welcome {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-top: 100rpx;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+.tip {
+  color: #999;
+  font-size: 28rpx;
+  margin-bottom: 80rpx;
+}
+.login-btn {
+  width: 80%;
+  margin-top: 100rpx;
+  background-color: #07c160;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+}
+.user-card {
+  margin: 60rpx auto;
+  width: 100%;
+}
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 30rpx;
+  border: 4rpx solid #f0f0f0;
+}
+.nickname {
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+.today-stat {
+  color: #666;
+  font-size: 28rpx;
+  margin-top: 10rpx;
+}
+.nav-section {
+  display: flex;
+  justify-content: space-around;
+  margin: 60rpx 0;
+  width: 100%;
+}
+.nav-card {
+  border: 1rpx solid #eee;
+  border-radius: 16rpx;
+  padding: 40rpx 20rpx;
+  width: 40%;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+  background-color: white;
+  font-size: 32rpx;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120rpx;
+}
+.logout-btn {
+  margin-top: 60rpx;
+  background: none;
+  color: #999;
+  border: 1rpx solid #eee;
+  width: 60%;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+}

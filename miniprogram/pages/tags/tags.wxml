@@ -1,0 +1,79 @@
+<!-- pages/tags/tags.wxml -->
+<view class="container">
+  <!-- 标题和返回按钮 -->
+  <view class="header">
+    <navigator url="/pages/pomodoro/pomodoro" open-type="navigateBack" class="back-btn">
+      ←
+    </navigator>
+    <text class="title">任务标签管理</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 标签列表 -->
+  <scroll-view class="tag-list" scroll-y>
+    <view wx:if="{{tags.length === 0}}" class="empty-state">
+      <text>还没有任务标签</text>
+      <text class="empty-tip">点击下方"添加标签"按钮创建第一个标签</text>
+    </view>
+    
+    <view wx:for="{{tags}}" wx:key="_id" class="tag-item">
+      <view class="tag-info">
+        <view class="tag-color" style="background-color: {{item.color || '#3498db'}};"></view>
+        <text class="tag-name">{{item.name}}</text>
+      </view>
+      <view class="tag-actions">
+        <button class="edit-btn" size="mini" bindtap="onEditTag" data-index="{{index}}">编辑</button>
+        <button class="delete-btn" size="mini" bindtap="onDeleteTag" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 添加/编辑标签表单 -->
+  <view class="form-container">
+    <view class="form-title">{{isEditing ? '编辑标签' : '添加新标签'}}</view>
+    
+    <view class="form-item">
+      <text class="form-label">标签名称</text>
+      <input 
+        class="form-input" 
+        value="{{tagName}}" 
+        placeholder="请输入标签名称（如：工作、学习）"
+        bindinput="onTagNameChange"
+        maxlength="20"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">标签颜色</text>
+      <view class="color-picker">
+        <view 
+          wx:for="{{colorOptions}}" 
+          wx:key="index"
+          class="color-option {{selectedColorIndex === index ? 'selected' : ''}}"
+          style="background-color: {{item}}"
+          bindtap="onColorSelect"
+          data-index="{{index}}"
+        >
+          <text wx:if="{{selectedColorIndex === index}}" class="checkmark">✓</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-actions">
+      <button 
+        wx:if="{{isEditing}}" 
+        class="cancel-btn" 
+        bindtap="onCancelEdit"
+      >
+        取消
+      </button>
+      <button 
+        class="submit-btn" 
+        bindtap="{{isEditing ? 'onUpdateTag' : 'onCreateTag'}}"
+        disabled="{{!tagName}}"
+      >
+        {{isEditing ? '更新标签' : '添加标签'}}
+      </button>
+    </view>
+  </view>
+</view>

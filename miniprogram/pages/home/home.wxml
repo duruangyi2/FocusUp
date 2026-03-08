@@ -1,0 +1,38 @@
+<!-- pages/home/home.wxml -->
+<view class="container">
+  <!-- 登录前：显示登录按钮和欢迎语 -->
+  <block wx:if="{{!userInfo}}">
+    <view class="welcome">欢迎使用 FocusUp</view>
+    <view class="tip">请先登录，开启您的专注之旅</view>
+    <!-- 登录按钮，绑定getUserProfile事件 -->
+    <button wx:if="{{canIUseGetUserProfile}}" class="login-btn" type="primary" bindtap="getUserProfile">
+      微信一键登录
+    </button>
+    <view wx:else>请升级微信版本</view>
+  </block>
+
+  <!-- 登录后：显示用户信息和功能入口 -->
+  <block wx:else>
+    <view class="user-card">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="nickname">{{userInfo.nickName}}，你好！</text>
+      <view class="today-stat">今日已专注：{{todayFocusTime || 0}} 分钟</view>
+    </view>
+    <!-- 这里可以放置进入番茄钟、数据统计等页面的导航 -->
+    <view class="nav-section">
+      <navigator url="/pages/pomodoro/pomodoro" hover-class="none" class="nav-card">
+        <view>🍅 开始专注</view>
+      </navigator>
+      <navigator url="/pages/statistics/statistics" hover-class="none" class="nav-card">
+  <view>📈 数据统计</view>
+</navigator>
+<navigator url="/pages/achievements/achievements" hover-class="none" class="nav-card">
+    <view>🏆 我的成就</view>
+  </navigator>
+      <navigator url="/pages/tags/tags" hover-class="none" class="nav-card">
+    <view>🏷️ 标签管理</view>
+  </navigator>
+    </view>
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </block>
+</view>

@@ -1,0 +1,231 @@
+/* pages/pomodoro/pomodoro.wxss */
+.container {
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.status-bar {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.session-info {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 10rpx;
+}
+
+.timer-container {
+  width: 100%;
+  text-align: center;
+  margin: 40rpx 0;
+}
+
+.timer-display {
+  margin-bottom: 30rpx;
+}
+
+.timer-text {
+  font-size: 100rpx;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 5rpx;
+  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.task-selector {
+  margin-top: 20rpx;
+}
+
+.tag-picker {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10rpx 30rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.placeholder {
+  opacity: 0.7;
+}
+
+.arrow {
+  margin-left: 10rpx;
+  font-size: 20rpx;
+}
+
+.control-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  margin: 40rpx 0;
+  flex-wrap: wrap;
+}
+
+.btn {
+  min-width: 200rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  border: none;
+  font-size: 32rpx;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.start-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.pause-btn {
+  background-color: #FF9800;
+  color: white;
+}
+
+.continue-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.giveup-btn {
+  background-color: #F44336;
+  color: white;
+}
+
+.skip-btn, .complete-btn {
+  background-color: #2196F3;
+  color: white;
+}
+
+.settings {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 20rpx 0;
+  backdrop-filter: blur(10rpx);
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-label {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.picker {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10rpx 20rpx;
+  border-radius: 10rpx;
+  min-width: 100rpx;
+  text-align: center;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 40rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 5rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+/* 暂停状态样式 */
+.paused .timer-text {
+  opacity: 0.7;
+  animation: pulse 2s infinite;
+}
+
+.pause-indicator {
+  display: block;
+  font-size: 24rpx;
+  margin-top: 10rpx;
+  opacity: 0.8;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 0.4; }
+  100% { opacity: 0.7; }
+}
+
+/* 添加顶部操作栏样式 */
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.manage-tags-btn {
+  font-size: 24rpx;
+  color: #3498db;
+  padding: 5rpx 15rpx;
+  border: 1rpx solid #3498db;
+  border-radius: 20rpx;
+  background-color: rgba(52, 152, 219, 0.1);
+}
+
+.debug-controls {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  border-radius: 10rpx;
+}
+
+.debug-title {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  font-weight: bold;
+}
+
+.debug-btn {
+  font-size: 24rpx;
+  margin-bottom: 10rpx;
+  background-color: #3498db;
+  color: white;
+}
